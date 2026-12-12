@@ -1,0 +1,9 @@
+{
+  "calling_window": {
+    "start": "08:00",
+    "end": "19:00",
+    "timezone": "Asia/Kolkata",
+    "policy_ref": "RBI-FPC-RECOVERY-2022",
+    "change_requires": "compliance_officer"
+  }
+}
