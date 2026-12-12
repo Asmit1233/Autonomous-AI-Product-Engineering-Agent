@@ -25,7 +25,7 @@ def get_issue(issue_id):
 
 def user_name(user_id):
     if user_id == "agent":
-        return "PRD draft"
+        return "the agent"
     u = db.fetch_one("SELECT name FROM users WHERE id = ?", (user_id,))
     return u["name"] if u else user_id
 
@@ -85,6 +85,12 @@ def create_issue(user, text):
     say(issue_id, f"I read this as a **{result['label']}** ({int(result['confidence'] * 100)}% sure). "
                   f"{result['reason']}" + (f" I'll keep {', '.join(result['alternatives'])} in mind."
                                            if result.get("alternatives") else ""), kind="classification")
+    past = knowledge.search(text, kinds=["resolved_bug"], limit=1, min_score=0.3)
+    if past:
+        merge_facts(issue, {"similar_past_case": f"{past[0]['title']}: {past[0]['body']}"}, [], "agent")
+        audit.log(issue_id, "agent", "past_case_found", {"knowledge_id": past[0]["id"], "score": past[0]["score"]})
+        say(issue_id, f"This resembles a past case: \"{past[0]['title']}\". {past[0]['body']} "
+                      "I'll check whether the same cause applies.", kind="note")
     dupes = knowledge.find_similar_issues(text, exclude_id=issue_id)
     if dupes:
         d = dupes[0]
@@ -402,14 +408,14 @@ def add_stakeholder_input(issue_id, user, statement):
         positions = db.fetch_all(f"SELECT * FROM requirements WHERE id IN ({','.join('?' * len(ids))})", ids)
         content["conflicts"] = [c for c in content.get("conflicts", []) if c.get("id") != conflict_id] + [{
             "id": conflict_id, "topic": found["topic"], "status": "open, awaiting product owner decision",
-            "positions": [{"requirement_id": p["id"], "by": user_name(p["stakeholder_id"]), "stance": p["stance"],
+            "positions": [{"requirement_id": p["id"], "by": user_name(p["stakeholder_id"]).replace("the agent", "PRD"), "stance": p["stance"],
                            "statement": p["statement"], "status": p["status"]} for p in positions]}]
         product.save_version(issue_id, content, prd["status"] if prd else "draft",
                              f"Recorded input from {user['name']}; conflict #{conflict_id} kept open, agreed text unchanged", "agent")
         if issue["status"] != "AWAITING_DECISION":
             db.update("issues", issue_id, owner_role=issue["status"])  # remember where to return after the decision
         set_status(issue, "AWAITING_DECISION")
-        clash = "; ".join(f"#{p['id']} {user_name(p['stakeholder_id'])}: \"{p['statement']}\" ({p['status']})" for p in positions)
+        clash = "; ".join(f"#{p['id']} {user_name(p['stakeholder_id']).replace('the agent', 'PRD')}: \"{p['statement']}\" ({p['status']})" for p in positions)
         verb = ("supports one side of the open conflict" if status == "supports"
                 else "conflicts with existing requirements")
         say(issue_id, f"{user['name']}'s input {verb} on '{found['topic']}'. I have not "

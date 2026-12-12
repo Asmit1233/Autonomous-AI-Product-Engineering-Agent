@@ -139,9 +139,12 @@ SCENARIOS = {1: scenario_1, 2: scenario_2, 3: scenario_3, 4: scenario_4, 5: scen
 if __name__ == "__main__":
     picks = [int(a) for a in sys.argv[1:]] or list(SCENARIOS)
     client = make_client()
+    done = {}
     for n in picks:
         s = Session(client)
-        issue_id = SCENARIOS[n](s)
+        # Scenario 4 builds on scenario 2's PRD when both run together.
+        issue_id = scenario_4(s, done[2]) if n == 4 and 2 in done else SCENARIOS[n](s)
+        done[n] = issue_id
         d = s.detail(issue_id)["issue"]
         print(f"\n{'=' * 30} Scenario {n}: {SCENARIOS[n].__doc__} {'=' * 30}")
         print("\n".join(s.log))

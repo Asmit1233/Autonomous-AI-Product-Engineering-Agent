@@ -21,7 +21,7 @@ SLOT_RULES = {
                    "when the problem started, or whether it ever worked"),
     "scope": (r"\b(all|every|everyone|everybody|only|some|few|specific|whole team|entire|nobody)\b",
               "who is affected (all users, a team, specific people)"),
-    "error_message": (r"\bsays\b|error|message|popup|pop-up|displays|\bshows (an? )?(error|message|warning)",
+    "error_message": (r"\bsays\b|error|popup|pop-up|displays|\bshows (an? )?(error|message|warning)|message (says|reads)",
                       "the exact error or message the user sees"),
     "affected_users": (r"\b(\d+|collection|calling|field|tele\w*|our|all|senior|new|junior)\s+(\w+\s+)?(agents|managers|users|staff|team|supervisors)\b",
                        "which users are affected and roughly how many"),

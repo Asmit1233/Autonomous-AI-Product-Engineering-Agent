@@ -1,1 +1,76 @@
-<html><body>placeholder</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Product & Engineering Agent</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <strong>AI Product &amp; Engineering Agent</strong>
+  <nav>
+    <button data-tab="issues" class="active">Requests</button>
+    <button data-tab="knowledge">Knowledge</button>
+    <button data-tab="observability">Observability</button>
+    <button data-tab="admin">Admin</button>
+  </nav>
+  <span id="llm-badge" class="badge"></span>
+  <label>Acting as <select id="user-select"></select></label>
+</header>
+
+<main>
+  <section id="tab-issues" class="tab">
+    <aside id="issue-list-panel">
+      <h3>New request</h3>
+      <textarea id="new-text" rows="3" placeholder="Describe the problem in your own words"></textarea>
+      <div class="quick">
+        <span>Demo:</span>
+        <button data-fill="The collection dashboard is showing incorrect numbers." data-user="asha">1</button>
+        <button data-fill="We need AI to improve agent productivity." data-user="ravi">2</button>
+        <button data-fill="The system is not allowing agents to call customers after 7 PM. Please fix this." data-user="asha">3</button>
+        <button data-fill="The recovery rate on the dashboard looks wrong." data-user="ravi">5</button>
+      </div>
+      <button id="create-btn" class="primary">Submit</button>
+      <h3>Requests</h3>
+      <ul id="issue-list"></ul>
+    </aside>
+
+    <section id="conversation">
+      <div id="issue-header"></div>
+      <div id="messages"><p class="muted">Pick a request or submit a new one.</p></div>
+      <div id="composer" hidden>
+        <textarea id="reply-text" rows="2" placeholder="Reply to the agent"></textarea>
+        <div class="row">
+          <button id="reply-btn" class="primary">Send</button>
+          <button id="input-btn" title="Record as a stakeholder requirement on the PRD">Add as requirement</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="details"></section>
+  </section>
+
+  <section id="tab-knowledge" class="tab" hidden><div id="knowledge"></div></section>
+  <section id="tab-observability" class="tab" hidden><div id="observability"></div></section>
+  <section id="tab-admin" class="tab" hidden>
+    <div class="card">
+      <h3>Fault injection (admin only)</h3>
+      <p class="muted">Turn failures on to see recovery: the LLM provider failing, the log store being down, the test runner crashing once.</p>
+      <div id="faults"></div>
+    </div>
+    <div class="card">
+      <h3>Ownership</h3>
+      <button id="followups-btn">Run follow-ups now</button>
+      <pre id="followups-out"></pre>
+    </div>
+    <div class="card">
+      <h3>Demo data</h3>
+      <button id="reset-btn" class="danger">Reset all requests and the sandbox</button>
+    </div>
+    <div class="card"><h3>Roles and permissions</h3><div id="perms"></div></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
