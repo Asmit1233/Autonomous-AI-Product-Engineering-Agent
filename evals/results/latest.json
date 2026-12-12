@@ -1,7 +1,7 @@
 {
   "provider": "none",
   "model": null,
-  "run_at": "2026-12-12 17:27:22",
+  "run_at": "2026-12-12 17:30:01",
   "classification": {
     "accuracy": 1.0,
     "cases": [
@@ -233,7 +233,7 @@
   ],
   "scenarios": {
     "1_dashboard_bug": {
-      "seconds": 0.6,
+      "seconds": 0.5,
       "checks": [
         {
           "check": "asked which number and against what before investigating",
@@ -432,7 +432,7 @@
     "tools": {
       "n": 12,
       "errors": 0,
-      "avg_ms": 30.666666666666668
+      "avg_ms": 29.833333333333332
     },
     "fix_attempts": {
       "n": 1,
@@ -450,7 +450,7 @@
       }
     ]
   },
-  "seconds": 5.2,
+  "seconds": 5.3,
   "summary": {
     "checks_passed": 37,
     "checks_total": 37,

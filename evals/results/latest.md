@@ -1,6 +1,6 @@
 # Evaluation results
 
-Provider: **none** (rule-based fallback), run at 2026-12-12 17:27:22, 5.2s total.
+Provider: **none** (rule-based fallback), run at 2026-12-12 17:30:01, 5.3s total.
 
 - Behaviour checks passed: **37/37**
 - Classification accuracy: **100%** (16/16)
@@ -8,7 +8,7 @@ Provider: **none** (rule-based fallback), run at 2026-12-12 17:27:22, 5.2s total
 
 ## Scenarios
 
-### 1_dashboard_bug (7/7, 0.6s)
+### 1_dashboard_bug (7/7, 0.5s)
 - PASS: asked which number and against what before investigating
 - PASS: root cause names the SUCCESS-only filter
 - PASS: fix passed tests on the first attempt

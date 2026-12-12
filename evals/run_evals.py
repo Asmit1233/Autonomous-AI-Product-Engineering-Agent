@@ -218,7 +218,7 @@ def eval_faults():
 def main():
     started = time.time()
     cfg = client.get("/api/config").json()
-    results = {"provider": cfg.get("provider"), "model": cfg.get("model"),
+    results = {"provider": cfg.get("provider"), "model": cfg.get("model_small"),
                "run_at": time.strftime("%Y-%m-%d %H:%M:%S")}
     results["classification"] = eval_classification()
     results["clarification"] = eval_clarification()
