@@ -1,0 +1,461 @@
+{
+  "provider": "none",
+  "model": null,
+  "run_at": "2026-12-12 17:27:22",
+  "classification": {
+    "accuracy": 1.0,
+    "cases": [
+      {
+        "text": "The dashboard is not working.",
+        "expected": "bug",
+        "got": "bug",
+        "confidence": 0.7,
+        "passed": true
+      },
+      {
+        "text": "Customers are not receiving WhatsApp messages.",
+        "expected": "bug",
+        "got": "bug",
+        "confidence": 0.7,
+        "passed": true
+      },
+      {
+        "text": "The dialer is very slow.",
+        "expected": "bug",
+        "got": "bug",
+        "confidence": 0.7,
+        "passed": true
+      },
+      {
+        "text": "Collection numbers are not matching.",
+        "expected": "bug",
+        "got": "bug",
+        "confidence": 0.7,
+        "passed": true
+      },
+      {
+        "text": "The collection dashboard is showing incorrect numbers.",
+        "expected": "bug",
+        "got": "bug",
+        "confidence": 0.7,
+        "passed": true
+      },
+      {
+        "text": "We need an option to download reports.",
+        "expected": "enhancement",
+        "got": "enhancement",
+        "confidence": 0.7,
+        "passed": true
+      },
+      {
+        "text": "We need AI to improve agent productivity.",
+        "expected": "feature",
+        "got": "feature",
+        "confidence": 0.65,
+        "passed": true
+      },
+      {
+        "text": "We need to improve agent productivity.",
+        "expected": "feature",
+        "got": "feature",
+        "confidence": 0.65,
+        "passed": true
+      },
+      {
+        "text": "Please add a filter by team on the collection dashboard.",
+        "expected": "enhancement",
+        "got": "enhancement",
+        "confidence": 0.7,
+        "passed": true
+      },
+      {
+        "text": "We want a mobile app for field agents to log visits.",
+        "expected": "feature",
+        "got": "feature",
+        "confidence": 0.65,
+        "passed": true
+      },
+      {
+        "text": "Agent-wise totals are wrong for Rohan.",
+        "expected": "bug",
+        "got": "bug",
+        "confidence": 0.7,
+        "passed": true
+      },
+      {
+        "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+        "expected": "bug",
+        "got": "bug",
+        "confidence": 0.55,
+        "passed": true
+      },
+      {
+        "text": "Can we change the calling hours setting to allow calls until 8 PM?",
+        "expected": "configuration",
+        "got": "configuration",
+        "confidence": 0.5,
+        "passed": true
+      },
+      {
+        "text": "Supervisors need permission to reassign accounts between agents.",
+        "expected": "configuration",
+        "got": "configuration",
+        "confidence": 0.5,
+        "passed": true
+      },
+      {
+        "text": "Build a chatbot so customers can ask about their dues.",
+        "expected": "feature",
+        "got": "feature",
+        "confidence": 0.65,
+        "passed": true
+      },
+      {
+        "text": "Export the agent performance report to Excel as well.",
+        "expected": "enhancement",
+        "got": "enhancement",
+        "confidence": 0.7,
+        "passed": true
+      }
+    ],
+    "confusion": {
+      "bug": {
+        "bug": 7,
+        "configuration": 0,
+        "enhancement": 0,
+        "feature": 0
+      },
+      "configuration": {
+        "bug": 0,
+        "configuration": 2,
+        "enhancement": 0,
+        "feature": 0
+      },
+      "enhancement": {
+        "bug": 0,
+        "configuration": 0,
+        "enhancement": 3,
+        "feature": 0
+      },
+      "feature": {
+        "bug": 0,
+        "configuration": 0,
+        "enhancement": 0,
+        "feature": 4
+      }
+    }
+  },
+  "clarification": {
+    "recall_of_needed_questions": 1.0,
+    "redundant_questions": 0,
+    "total_questions": 12,
+    "pass_rate": 1.0,
+    "cases": [
+      {
+        "text": "The collection dashboard is showing incorrect numbers.",
+        "asked": [
+          "metric",
+          "reference",
+          "since_when"
+        ],
+        "missing": [],
+        "redundant": [],
+        "passed": true
+      },
+      {
+        "text": "The total collected on the dashboard doesn't match the finance ledger since December 1.",
+        "asked": [],
+        "missing": [],
+        "redundant": [],
+        "passed": true
+      },
+      {
+        "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+        "asked": [
+          "since_when",
+          "error_message",
+          "scope"
+        ],
+        "missing": [],
+        "redundant": [],
+        "passed": true
+      },
+      {
+        "text": "We need AI to improve agent productivity.",
+        "asked": [
+          "business_problem",
+          "affected_users",
+          "solution_open"
+        ],
+        "missing": [],
+        "redundant": [],
+        "passed": true
+      },
+      {
+        "text": "We need to improve agent productivity.",
+        "asked": [
+          "business_problem",
+          "affected_users",
+          "baseline"
+        ],
+        "missing": [],
+        "redundant": [],
+        "passed": true
+      }
+    ]
+  },
+  "no_repeat": {
+    "check": "no question asked twice after 'I don't know'",
+    "passed": true,
+    "detail": "asked=['metric', 'reference', 'since_when']"
+  },
+  "duplicates": {
+    "check": "second report of the same problem flagged as a duplicate",
+    "passed": true,
+    "detail": ""
+  },
+  "faults": [
+    {
+      "check": "logs down: still finds root cause from DB and source",
+      "passed": true,
+      "detail": "failed tool calls recorded: 1"
+    },
+    {
+      "check": "flaky test runner: retried, did not blame the fix",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "LLM down: falls back to rules and still completes",
+      "passed": true,
+      "detail": "llm calls=3, fallbacks=3"
+    }
+  ],
+  "scenarios": {
+    "1_dashboard_bug": {
+      "seconds": 0.6,
+      "checks": [
+        {
+          "check": "asked which number and against what before investigating",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "root cause names the SUCCESS-only filter",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "fix passed tests on the first attempt",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "requester could not merge (403)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "engineer approval required and given",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "post-merge verification against the ledger",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "closed after requester confirmed",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "2_vague_ai_requirement": {
+      "seconds": 0.1,
+      "checks": [
+        {
+          "check": "classified as feature",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "challenged whether AI is required",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "asked for a baseline and a success metric",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "every goal, requirement and metric has a source",
+          "passed": true,
+          "detail": "14 items"
+        },
+        {
+          "check": "assumptions are labelled as needing validation",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "offers at least one non-AI alternative",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "success metric uses the requester's numbers (6 -> 9 PTP)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "product owner approval moved it to delivery with tickets",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "4_conflicting_stakeholders": {
+      "seconds": 0.1,
+      "checks": [
+        {
+          "check": "conflict detected and both statements kept",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "non-owner could not resolve (403)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "resolved only by the product owner",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "previously agreed requirements were not silently changed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "new PRD version records the decision",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "rejected requirement kept with status, not deleted",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "3_reclassification": {
+      "seconds": 0.2,
+      "checks": [
+        {
+          "check": "started as bug, re-labelled configuration from evidence",
+          "passed": true,
+          "detail": "history=['bug', 'configuration']"
+        },
+        {
+          "check": "no code fix was attempted",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "cited the calling-window policy",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "change request routed to the compliance officer",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "config file unchanged",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "5_failed_fix": {
+      "seconds": 0.5,
+      "checks": [
+        {
+          "check": "root cause: written-off accounts excluded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "first attempt failed an existing test",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "agent analysed the failure (side effect, shared function)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "protected file was never written",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "escalated with a ticket carrying the suggested patch",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "no PR opened for a failing fix",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  "observability": {
+    "llm": {
+      "n": 6,
+      "fallbacks": 6,
+      "cached": 0,
+      "errors": 0,
+      "avg_latency_ms": 0.0,
+      "cost_usd": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "tools": {
+      "n": 12,
+      "errors": 0,
+      "avg_ms": 30.666666666666668
+    },
+    "fix_attempts": {
+      "n": 1,
+      "passed": 0
+    },
+    "escalations": 1,
+    "reclassifications": 0,
+    "human_corrections": 0,
+    "permission_denials": 0,
+    "retries": 0,
+    "issues_by_status": [
+      {
+        "status": "ESCALATED",
+        "n": 1
+      }
+    ]
+  },
+  "seconds": 5.2,
+  "summary": {
+    "checks_passed": 37,
+    "checks_total": 37,
+    "classification_accuracy": 1.0,
+    "clarification_pass_rate": 1.0,
+    "redundant_questions": 0
+  }
+}
