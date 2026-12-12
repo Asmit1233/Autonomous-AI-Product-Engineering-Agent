@@ -1,0 +1,64 @@
+{
+  "_comment": "Integration manifest: what the agent is authorised to inspect in this SANDBOX, where the truth lives, and what it may change. The agent reads this instead of having the sandbox hardcoded into it.",
+  "name": "Collections sandbox",
+  "month_default": "2026-12",
+  "areas": {
+    "dashboard": {"keywords": ["dashboard", "numbers", "total", "collection", "collected", "recovery", "metric", "report"]},
+    "dialer": {"keywords": ["call", "calls", "calling", "dialer", "dial", "7 pm", "7pm", "phone"]},
+    "whatsapp": {"keywords": ["whatsapp", "message", "messages", "sms", "reminder"]},
+    "reports": {"keywords": ["report", "reports", "download", "export", "csv", "excel"]}
+  },
+  "metrics": {
+    "total_collected": {
+      "label": "total collected",
+      "aliases": ["total collected", "collected amount", "collection amount", "total collection", "collections total", "headline", "total"],
+      "dashboard": {"endpoint": "dashboard", "field": "total_collected"},
+      "reference": {"endpoint": "finance_ledger", "field": "ledger_total", "name": "finance ledger"},
+      "probe": {"kind": "sum_filter", "table": "payments", "value_col": "amount", "dimension": "status", "month_col": "paid_at"},
+      "code_sites": [
+        {"file": "collections_app/dashboard/queries.py", "function": "total_collected", "kind": "sql_where"}
+      ],
+      "regression_test": {"module": "collections_app.dashboard.queries", "function": "total_collected", "reference_helper": "ledger_total"},
+      "log_keywords": ["payment_reversed", "payment_failed", "payment_pending", "reconciliation_mismatch"]
+    },
+    "recovery_rate": {
+      "label": "recovery rate",
+      "aliases": ["recovery rate", "recovery", "rate", "percentage", "%"],
+      "dashboard": {"endpoint": "dashboard", "field": "recovery_rate"},
+      "reference": {"endpoint": "finance_mis", "field": "recovery_rate", "name": "finance MIS report"},
+      "probe": {"kind": "ratio_denominator_filter", "table": "accounts", "value_col": "emi_due", "dimension": "status",
+                "numerator_sql": "SELECT COALESCE(SUM(amount),0) FROM payments WHERE substr(paid_at,1,7)=? AND status='SUCCESS'"},
+      "code_sites": [
+        {"file": "collections_app/dashboard/queries.py", "function": "accounts_in_scope", "kind": "sql_where"},
+        {"file": "collections_app/dashboard/metric_definitions.py", "function": "total_due", "kind": "python_status_filter"}
+      ],
+      "regression_test": {"module": "collections_app.dashboard.metric_definitions", "function": "recovery_rate", "reference_helper": "mis_recovery_rate"},
+      "log_keywords": ["recovery", "written_off"]
+    },
+    "agent_wise": {
+      "label": "agent-wise collected",
+      "aliases": ["agent-wise", "agent wise", "per agent", "agent totals", "leaderboard"],
+      "dashboard": {"endpoint": "dashboard", "field": "agent_wise"},
+      "reference": null,
+      "probe": null,
+      "code_sites": [{"file": "collections_app/dashboard/queries.py", "function": "agent_wise_collected", "kind": "sql_where"}],
+      "log_keywords": []
+    }
+  },
+  "policies": {
+    "calling_window": {
+      "keywords": ["call", "calls", "calling", "dialer", "pm", "evening", "night"],
+      "log_event": "CALL_BLOCKED",
+      "config_file": "config.json",
+      "config_key": "calling_window",
+      "code_file": "collections_app/dialer/policy.py",
+      "business_rule": "BR-1",
+      "change_requires_role": "compliance_officer"
+    }
+  },
+  "protected_paths": {
+    "collections_app/dashboard/metric_definitions.py": "finance-engineering (metric definitions need finance sign-off)",
+    "config.json": "compliance (calling window is a regulatory control)"
+  },
+  "test_command": ["-m", "pytest", "-q", "-rf", "-p", "no:cacheprovider", "tests"]
+}
