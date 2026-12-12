@@ -70,6 +70,31 @@ def merge_facts(issue, new_facts, unknown, by):
 
 # ---------------- entry points ----------------
 
+def guarded(fn):
+    """If the agent itself crashes, record it, tell the requester, and hand the issue to a human."""
+    def wrapper(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except Exception as exc:  # deliberate catch-all: the workflow must never silently die
+            import traceback
+            issue_id = args[0] if isinstance(args[0], int) else None
+            if issue_id is None:
+                last = db.fetch_one("SELECT id FROM issues ORDER BY id DESC LIMIT 1")
+                issue_id = last and last["id"]
+            audit.log(issue_id, "agent", "agent_error", {"error": str(exc), "trace": traceback.format_exc()[-1500:]})
+            if issue_id:
+                issue = get_issue(issue_id)
+                db.insert("tickets", issue_id=issue_id, title=f"Agent error on #{issue_id}", detail=traceback.format_exc()[-1500:],
+                          owner_role="engineer", status="todo", created_at=db.now(), updated_at=db.now())
+                set_status(issue, "ESCALATED", "agent error")
+                say(issue_id, "Something went wrong on my side while working on this. I've logged the error and "
+                              "handed the request to an engineer so it isn't lost.", kind="escalation")
+                return get_issue(issue_id)
+            raise
+    return wrapper
+
+
+@guarded
 def create_issue(user, text):
     title = text.strip().split("\n")[0][:80]
     issue_id = db.insert("issues", title=title, description=text.strip(), requester_id=user["id"], status="NEW",
@@ -104,6 +129,7 @@ def create_issue(user, text):
     return get_issue(issue_id)
 
 
+@guarded
 def handle_message(issue_id, user, text):
     issue = get_issue(issue_id)
     db.insert("messages", issue_id=issue_id, author=user["id"], content=text, created_at=db.now())

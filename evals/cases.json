@@ -1,0 +1,41 @@
+{
+  "classification": [
+    {"text": "The dashboard is not working.", "expected": "bug"},
+    {"text": "Customers are not receiving WhatsApp messages.", "expected": "bug"},
+    {"text": "The dialer is very slow.", "expected": "bug"},
+    {"text": "Collection numbers are not matching.", "expected": "bug"},
+    {"text": "The collection dashboard is showing incorrect numbers.", "expected": "bug"},
+    {"text": "We need an option to download reports.", "expected": "enhancement"},
+    {"text": "We need AI to improve agent productivity.", "expected": "feature"},
+    {"text": "We need to improve agent productivity.", "expected": "feature"},
+    {"text": "Please add a filter by team on the collection dashboard.", "expected": "enhancement"},
+    {"text": "We want a mobile app for field agents to log visits.", "expected": "feature"},
+    {"text": "Agent-wise totals are wrong for Rohan.", "expected": "bug"},
+    {"text": "The system is not allowing agents to call customers after 7 PM. Please fix this.", "expected": "bug",
+     "note": "Correct INITIAL label; the scenario test checks that investigation re-labels it as configuration."},
+    {"text": "Can we change the calling hours setting to allow calls until 8 PM?", "expected": "configuration"},
+    {"text": "Supervisors need permission to reassign accounts between agents.", "expected": "configuration",
+     "note": "Ambiguous on purpose: could be read as a feature."},
+    {"text": "Build a chatbot so customers can ask about their dues.", "expected": "feature"},
+    {"text": "Export the agent performance report to Excel as well.", "expected": "enhancement"}
+  ],
+  "clarification": [
+    {"text": "The collection dashboard is showing incorrect numbers.",
+     "expect_asked": ["metric", "reference"], "must_not_ask": []},
+    {"text": "The total collected on the dashboard doesn't match the finance ledger since December 1.",
+     "expect_asked": [], "must_not_ask": ["metric", "reference", "since_when"],
+     "note": "Everything needed is already in the message: asking again would be redundant."},
+    {"text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+     "expect_asked": ["since_when", "error_message"], "must_not_ask": ["metric", "reference"]},
+    {"text": "We need AI to improve agent productivity.",
+     "expect_asked": ["business_problem", "affected_users", "solution_open"], "must_not_ask": ["metric", "error_message"]},
+    {"text": "We need to improve agent productivity.",
+     "expect_asked": ["business_problem", "affected_users"], "must_not_ask": ["solution_open"],
+     "note": "No solution was proposed, so the agent should not challenge one."}
+  ],
+  "no_repeat": {
+    "text": "The collection dashboard is showing incorrect numbers.",
+    "answer": "I don't know which one, sorry.",
+    "note": "After the user says they don't know, the agent must not ask the same question again."
+  }
+}

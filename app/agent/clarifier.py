@@ -122,9 +122,6 @@ def extract(issue, text, last_asked, man, initial=False):
 
     def fallback():
         facts = rule_extract(text, last_asked, man)
-        if initial:  # the first message describes the problem; only take structural facts from it
-            facts = {k: v for k, v in facts.items() if k in ("area", "metric", "time_of_day", "month",
-                                                             "solution_mentioned", "error_message", "scope")}
         unknown = list(last_asked) if DONT_KNOW.search(text) else []
         # An answer that matched nothing is attributed to the first question we asked.
         if not initial and last_asked and not unknown and not any(s in facts for s in last_asked):

@@ -9,7 +9,7 @@ import itertools
 import json
 import re
 
-from app import knowledge, llm
+from app import db, knowledge, llm
 from app.agent import tools
 
 
@@ -189,9 +189,23 @@ def investigate(issue, man):
     kb_hits = _knowledge(inv, issue["description"])
     month = facts.get("month", {}).get("value") or man["month_default"]
     metric = facts.get("metric", {}).get("value")
+    metric = metric if metric in man["metrics"] else None
 
     if area == "dashboard" and metric and man["metrics"][metric].get("probe"):
         result = investigate_metric(inv, metric, month, man)
+    elif area == "dashboard":
+        # The user could not say which number is wrong: check every metric that has a reference source.
+        inv.add("analysis", "The requester did not know which number is wrong, so I'm checking every dashboard "
+                "metric that has an independent reference.")
+        results = {k: investigate_metric(inv, k, month, man) for k, m in man["metrics"].items() if m.get("probe")}
+        fixable = [k for k, r in results.items() if r["outcome"] == "fixable"]
+        for k, r in results.items():
+            inv.add("analysis", f"{man['metrics'][k]['label']}: {r['outcome'].replace('_', ' ')}.")
+        result = results[fixable[0]] if fixable else {"outcome": "inconclusive", "reason": "No dashboard metric "
+                                                      "disagrees with its reference in a way I can explain."}
+        if fixable:
+            issue["facts"]["metric"] = {"value": fixable[0], "source": "found by investigation", "by": "agent"}
+            db.update("issues", issue["id"], facts=issue["facts"])
     elif area == "dialer":
         result = investigate_policy(inv, "calling_window", facts, man)
     else:

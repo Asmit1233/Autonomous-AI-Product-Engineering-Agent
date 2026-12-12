@@ -18,7 +18,7 @@ DEFINITIONS = {
     "duplicate": "the same problem is already tracked in another issue",
 }
 BUG = r"not working|incorrect|wrong|error|broken|fail|not receiving|not matching|mismatch|slow|crash|not allowing|blocked|can'?t|cannot|unable|not showing|missing|stopped"
-FEATURE = r"we need|need an?\b|would like|\bwant\b|\badd\b|\bnew\b|\bbuild\b|option to|ability to|\bimprove\b|\bai\b|automate"
+FEATURE = r"we need|need an?\b|would like|\bwant\b|\badd\b|\bnew\b|\bbuild\b|option to|ability to|\bimprove\b|\bai\b|automate|export|download"
 CONFIG = r"setting|config|permission|access|limit|window|policy|enable|disable|after \d+ ?(pm|am)|before \d+ ?(pm|am)|timing|hours"
 
 
